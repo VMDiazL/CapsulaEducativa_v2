@@ -1,0 +1,2383 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cápsula Educativa: Diseño de Bases de Datos</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style-mejoras.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css"
+    />
+  </head>
+  <body>
+    <header class="header" role="banner">
+      <h1>Cápsula Educativa</h1>
+      <h2>Diseño de Bases de Datos</h2>
+    </header>
+
+    <!-- Botón de Cerrar Sesión -->
+    <div
+      class="logout-button"
+      onclick="clearLocalStorage()"
+      aria-label="Cerrar Sesión"
+      role="button"
+      tabindex="0"
+    >
+      <svg
+        class="logout-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#BC955C"
+        stroke-width="2"
+      >
+        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
+      </svg>
+      <span>Cerrar Sesión</span>
+    </div>
+
+    <!-- Menú flotante -->
+    <nav
+      class="floating-menu"
+      id="floatingMenu"
+      role="navigation"
+      aria-label="Menú de Navegación"
+    >
+      <ul>
+        <li><a href="#portada" onclick="showSection('portada')">Portada</a></li>
+        <li>
+          <a href="#introduccion" onclick="showSection('introduccion')"
+            >Introducción</a
+          >
+        </li>
+        <li>
+          <a href="#activacion" onclick="showSection('activacion')"
+            >Activación</a
+          >
+        </li>
+        <li>
+          <a href="#desarrollo" onclick="showSection('desarrollo')"
+            >Desarrollo</a
+          >
+        </li>
+        <li>
+          <a href="#caso-practico" onclick="showSection('caso-practico')"
+            >Caso Práctico</a
+          >
+        </li>
+        <li>
+          <a href="#autoevaluacion" onclick="showSection('autoevaluacion')"
+            >Autoevaluación</a
+          >
+        </li>
+        <li>
+          <a href="#sintesis" onclick="showSection('sintesis')">Síntesis</a>
+        </li>
+        <li>
+          <a
+            href="#evaluacion-formativa"
+            onclick="showSection('evaluacion-formativa')"
+            >Evaluación Formativa</a
+          >
+        </li>
+        <li>
+          <a href="#evaluacion" onclick="showSection('evaluacion')"
+            >Evaluación Final</a
+          >
+        </li>
+        <li><a href="#cierre" onclick="showSection('cierre')">Cierre</a></li>
+        <li>
+          <a href="#certificado" onclick="showSection('certificado')"
+            >Certificado</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Indicador de progreso -->
+    <div
+      class="progress-bar"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- Formulario de Ingreso -->
+    <section id="formulario" class="section active">
+      <div class="container">
+        <div class="card">
+          <h1>¡Bienvenid@!</h1>
+          <p>
+            Ingresa tus datos (Nombre completo y Correo electrónico) para
+            comenzar. Estos datos son necesarios para generar tu certificado de
+            aprobación.
+          </p>
+          <form id="userForm" novalidate>
+            <div class="input-group">
+              <label for="nombre">Nombre Completo:</label>
+              <input
+                type="text"
+                id="nombre"
+                required
+                aria-required="true"
+                aria-describedby="nombre-error"
+              />
+              <span id="nombre-error" class="error" role="alert"></span>
+            </div>
+            <div class="input-group">
+              <label for="correo">Correo Electrónico:</label>
+              <input
+                type="email"
+                id="correo"
+                required
+                aria-required="true"
+                aria-describedby="correo-error"
+              />
+              <span id="correo-error" class="error" role="alert"></span>
+            </div>
+            <button type="submit" class="btn">Iniciar Curso</button>
+            <button
+              type="button"
+              onclick="clearLocalStorage()"
+              class="btn secondary"
+            >
+              Borrar Datos
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portada -->
+    <section id="portada" class="section">
+      <div class="container">
+        <div class="card">
+          <h1>Diseño de Bases de Datos</h1>
+          <img
+            src="imagenes/DDB.jpg"
+            alt="Icono de diseño de bases de datos"
+            class="portada-db-icon"
+            style="max-width: 20%; height: auto"
+          />
+          <p>
+            Explora el fascinante mundo del diseño de bases de datos con esta
+            cápsula educativa diseñada para ti.
+          </p>
+          <button class="btn" onclick="showSection('introduccion')">
+            ¡Empezar!
+          </button>
+        </div>
+
+        <!-- Botón Cargar JSON flotante en portada -->
+        <div
+          class="cargar-json-button"
+          onclick="mostrarModalCargarDatos()"
+          aria-label="Cargar datos de usuario desde JSON"
+          role="button"
+          tabindex="0"
+          title="Cargar progreso guardado"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            style="width: 24px; height: 24px"
+          >
+            <path
+              d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"
+            />
+          </svg>
+          <span style="font-size: 0.7rem; margin-top: 2px">Cargar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introducción -->
+    <section id="introduccion" class="section">
+      <div class="container">
+        <div class="card">
+          <h2>Introducción al Diseño de Bases de Datos</h2>
+          <p>
+            Bienvenido a esta cápsula sobre el
+            <strong>Modelamiento de Datos</strong>. Aprenderás cómo crear
+            diagramas representativos de la información para una base de datos,
+            un proceso esencial para que analistas, ingenieros y otros
+            interesados obtengan una vista unificada de los datos de una
+            organización.
+          </p>
+
+          <h3>¿Por qué es importante el diseño de bases de datos?</h3>
+          <p>Un buen diseño de base de datos es fundamental para:</p>
+          <ul style="text-align: left; margin-left: 20px">
+            <li>
+              <strong>Eliminar redundancia:</strong> Evitar duplicación
+              innecesaria de datos
+            </li>
+            <li>
+              <strong>Garantizar integridad:</strong> Mantener la coherencia y
+              precisión de los datos
+            </li>
+            <li>
+              <strong>Optimizar rendimiento:</strong> Facilitar consultas
+              rápidas y eficientes
+            </li>
+            <li>
+              <strong>Facilitar mantenimiento:</strong> Permitir cambios sin
+              afectar todo el sistema
+            </li>
+            <li>
+              <strong>Asegurar escalabilidad:</strong> Permitir crecimiento
+              futuro del sistema
+            </li>
+          </ul>
+
+          <h3>Etapas del Modelamiento de Datos:</h3>
+          <ul style="text-align: left; margin-left: 20px">
+            <li>
+              <strong>Descripción de Requisitos:</strong> La base, donde se
+              recopila información en lenguaje natural y se definen las
+              necesidades del sistema.
+            </li>
+            <li>
+              <strong>Diseño Conceptual:</strong> Utilizaremos el modelo
+              Entidad-Relación (ER) para una representación visual de alto nivel
+              de las entidades y sus interacciones.
+            </li>
+            <li>
+              <strong>Diseño Lógico:</strong> Detallaremos los datos con
+              atributos, claves primarias y foráneas, aplicando la crucial etapa
+              de normalización.
+            </li>
+            <li>
+              <strong>Diseño Físico:</strong> Veremos cómo se traduce todo esto
+              a un Sistema de Gestión de Bases de Datos (SGBD) específico,
+              definiendo tipos de datos y estructuras de tablas.
+            </li>
+          </ul>
+
+          <h3>Objetivos de Aprendizaje:</h3>
+          <ul style="text-align: left; margin-left: 20px">
+            <li>
+              Comprender el proceso integral del modelamiento de datos y sus
+              distintas etapas.
+            </li>
+            <li>
+              Diferenciar claramente las características y entregables del
+              diseño conceptual, lógico y físico.
+            </li>
+            <li>
+              Aplicar conceptos de normalización para mejorar la calidad del
+              diseño de bases de datos.
+            </li>
+            <li>
+              Desarrollar habilidades prácticas en la creación de diagramas
+              Entidad-Relación.
+            </li>
+            <li>
+              Implementar diseños en sistemas de gestión de bases de datos
+              relacionales.
+            </li>
+          </ul>
+
+          <div class="input-group" style="margin-top: 30px">
+            <label for="expectativas"
+              >¿Qué esperas aprender en esta cápsula?</label
+            >
+            <textarea
+              id="expectativas"
+              rows="3"
+              placeholder="Comparte tus expectativas..."
+            ></textarea>
+            <button
+              class="btn"
+              onclick="guardarExpectativas()"
+              style="margin-top: 10px"
+            >
+              Guardar Expectativas
+            </button>
+            <div
+              id="expectativas-guardadas"
+              class="message"
+              style="margin-top: 10px"
+            ></div>
+          </div>
+
+          <div
+            style="
+              display: flex;
+              gap: 10px;
+              justify-content: space-between;
+              margin-top: 20px;
+            "
+          >
+            <button class="btn secondary" onclick="showSection('portada')">
+              ← Atrás
+            </button>
+            <button class="btn" onclick="showSection('activacion')">
+              Continuar →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activación -->
+    <section id="activacion" class="section">
+      <div class="container">
+        <div class="card">
+          <h2>Activación de Conocimientos Previos</h2>
+
+          <h3>🧠 Reflexión Inicial</h3>
+          <p>Antes de comenzar, reflexiona sobre tus conocimientos previos:</p>
+
+          <div
+            class="quiz-content"
+            style="
+              background: rgba(0, 102, 87, 0.15);
+              padding: 20px;
+              border-radius: 10px;
+              margin: 20px 0;
+              max-width: 760px;
+              width: 100%;
+            "
+          >
+            <h4 style="color: #ffd700; margin-top: 0">
+              Ejercicio de Activación
+            </h4>
+
+            <div style="text-align: left; margin: 15px 0">
+              <p><strong>1. ¿Qué sabes sobre bases de datos?</strong></p>
+              <textarea
+                id="activacion-q1"
+                rows="3"
+                style="width: 95%; padding: 10px; border-radius: 5px"
+              ></textarea>
+            </div>
+
+            <div style="text-align: left; margin: 15px 0">
+              <p>
+                <strong
+                  >2. ¿Has trabajado con algún sistema que use bases de datos?
+                  (ej: aplicaciones, sitios web)</strong
+                >
+              </p>
+              <textarea
+                id="activacion-q2"
+                rows="3"
+                style="width: 95%; padding: 10px; border-radius: 5px"
+              ></textarea>
+            </div>
+
+            <div style="text-align: left; margin: 15px 0">
+              <p>
+                <strong>3. ¿Qué crees que significa "modelar datos"?</strong>
+              </p>
+              <textarea
+                id="activacion-q3"
+                rows="3"
+                style="width: 95%; padding: 10px; border-radius: 5px"
+              ></textarea>
+            </div>
+
+            <button class="btn" onclick="guardarActivacion()">
+              Guardar Respuestas
+            </button>
+            <div id="activacion-mensaje" class="message"></div>
+          </div>
+          <br />
+
+          <h3>📊 Conceptos Clave a Explorar</h3>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+              gap: 15px;
+              margin: 20px 0;
+            "
+          >
+            <div
+              style="
+                background: rgba(7, 63, 55, 0.2);
+                padding: 15px;
+                border-radius: 8px;
+              "
+            >
+              <strong>Entidades</strong>
+              <p style="font-size: 0.9em">Objetos o conceptos del mundo real</p>
+            </div>
+            <div
+              style="
+                background: rgba(7, 63, 55, 0.2);
+                padding: 15px;
+                border-radius: 8px;
+              "
+            >
+              <strong>Atributos</strong>
+              <p style="font-size: 0.9em">Características de las entidades</p>
+            </div>
+            <div
+              style="
+                background: rgba(7, 63, 55, 0.2);
+                padding: 15px;
+                border-radius: 8px;
+              "
+            >
+              <strong>Relaciones</strong>
+              <p style="font-size: 0.9em">Conexiones entre entidades</p>
+            </div>
+            <div
+              style="
+                background: rgba(7, 63, 55, 0.2);
+                padding: 15px;
+                border-radius: 8px;
+              "
+            >
+              <strong>Normalización</strong>
+              <p style="font-size: 0.9em">Organización eficiente de datos</p>
+            </div>
+          </div>
+
+          <div class="navigation-buttons">
+            <button class="btn secondary" onclick="showSection('introduccion')">
+              ← Atrás
+            </button>
+            <button class="btn" onclick="showSection('desarrollo')">
+              Continuar →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desarrollo (contenido original más actividades) -->
+    <section id="desarrollo" class="section">
+      <div class="container">
+        <div class="card">
+          <h2>Desarrollo: Modelamiento de Datos</h2>
+
+          <h3>🎬 Video Educativo</h3>
+          <p>
+            Observa el siguiente video para comprender las etapas del
+            modelamiento:
+          </p>
+
+          <div class="video-container">
+            <video
+              id="localVideo"
+              controls
+              width="100%"
+              height="auto"
+              preload="metadata"
+            >
+              <source src="videos/DisenoDB.mp4" type="video/mp4" />
+              Tu navegador no soporta el elemento video. Puedes descargar el
+              video <a href="videos/DisenoDB.mp4">aquí</a>.
+            </video>
+          </div>
+
+          <div
+            style="
+              background: rgba(105, 28, 50, 0.2);
+              padding: 15px;
+              border-radius: 8px;
+              margin: 20px 0;
+            "
+          >
+            <h4 style="color: #ffd700">💡 Puntos Clave del Video</h4>
+            <ul style="text-align: left">
+              <li>
+                Importancia del diseño conceptual antes de la implementación
+              </li>
+              <li>Diferencias entre modelo conceptual, lógico y físico</li>
+              <li>Proceso de normalización y sus beneficios</li>
+              <li>Herramientas para crear diagramas ER</li>
+            </ul>
+          </div>
+
+          <h3>📚 Contenido Detallado</h3>
+
+          <div class="accordion-item" style="margin: 20px 0">
+            <button
+              class="btn"
+              onclick="toggleAccordion('diseño-conceptual')"
+              style="width: 100%"
+            >
+              1. Diseño Conceptual (Modelo ER) ▼
+            </button>
+            <div
+              id="diseño-conceptual"
+              class="accordion-content"
+              style="
+                display: none;
+                padding: 15px;
+                background: rgba(0, 0, 0, 0.1);
+                margin-top: 5px;
+                border-radius: 5px;
+              "
+            >
+              <p>
+                El diseño conceptual es la primera fase técnica donde traducimos
+                los requisitos del negocio a un modelo visual.
+              </p>
+
+              <h4>Elementos del Modelo ER:</h4>
+              <ul style="text-align: left">
+                <li>
+                  <strong>Entidades:</strong> Representan objetos del mundo real
+                  (Cliente, Producto, Pedido)
+                </li>
+                <li>
+                  <strong>Atributos:</strong> Características de las entidades
+                  (nombre, precio, fecha)
+                </li>
+                <li>
+                  <strong>Relaciones:</strong> Conexiones entre entidades
+                  (Cliente realiza Pedido)
+                </li>
+                <li>
+                  <strong>Cardinalidad:</strong> Cantidad de instancias
+                  relacionadas (1:1, 1:N, N:M)
+                </li>
+              </ul>
+
+              <img
+                src="imagenes/ER.png"
+                alt="Ejemplo de Diagrama ER"
+                style="max-width: 100%; margin: 15px 0; border-radius: 8px"
+              />
+
+              <h4>Ejemplo Práctico: Sistema de Biblioteca</h4>
+              <p>Entidades: LIBRO, USUARIO, PRÉSTAMO</p>
+              <p>Relaciones:</p>
+              <ul style="text-align: left">
+                <li>Un USUARIO puede tener múltiples PRÉSTAMOS (1:N)</li>
+                <li>Un PRÉSTAMO está asociado a un LIBRO (N:1)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item" style="margin: 20px 0">
+            <button
+              class="btn"
+              onclick="toggleAccordion('diseño-logico')"
+              style="width: 100%"
+            >
+              2. Diseño Lógico y Normalización ▼
+            </button>
+            <div
+              id="diseño-logico"
+              class="accordion-content"
+              style="
+                display: none;
+                padding: 15px;
+                background: rgba(0, 0, 0, 0.1);
+                margin-top: 5px;
+                border-radius: 5px;
+              "
+            >
+              <p>
+                En esta fase convertimos el modelo conceptual en un esquema
+                relacional con tablas, claves y normalización.
+              </p>
+
+              <h4>Formas Normales:</h4>
+              <ul style="text-align: left">
+                <li>
+                  <strong>1FN:</strong> Eliminar grupos repetitivos, valores
+                  atómicos
+                </li>
+                <li><strong>2FN:</strong> Eliminar dependencias parciales</li>
+                <li><strong>3FN:</strong> Eliminar dependencias transitivas</li>
+              </ul>
+
+              <img
+                src="imagenes/Nomalizacion.png"
+                alt="Proceso de Normalización"
+                style="max-width: 100%; margin: 15px 0; border-radius: 8px"
+              />
+
+              <div
+                style="
+                  background: rgba(188, 149, 92, 0.2);
+                  padding: 10px;
+                  border-radius: 5px;
+                  margin: 10px 0;
+                "
+              >
+                <strong>⚠️ Problema común:</strong> Anomalías de actualización
+                por datos redundantes
+                <br />
+                <strong>✅ Solución:</strong> Aplicar normalización hasta 3FN
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" style="margin: 20px 0">
+            <button
+              class="btn"
+              onclick="toggleAccordion('diseño-fisico')"
+              style="width: 100%"
+            >
+              3. Diseño Físico ▼
+            </button>
+            <div
+              id="diseño-fisico"
+              class="accordion-content"
+              style="
+                display: none;
+                padding: 15px;
+                background: rgba(0, 0, 0, 0.1);
+                margin-top: 5px;
+                border-radius: 5px;
+              "
+            >
+              <p>
+                Implementación final en un SGBD específico (MySQL, PostgreSQL,
+                SQL Server, etc.)
+              </p>
+
+              <h4>Consideraciones:</h4>
+              <ul style="text-align: left">
+                <li>Tipos de datos apropiados</li>
+                <li>Índices para optimizar consultas</li>
+                <li>Constraints (restricciones de integridad)</li>
+                <li>Particionamiento de tablas grandes</li>
+              </ul>
+
+              <img
+                src="imagenes/estructuras.jpg"
+                alt="Estructuras de Base de Datos"
+                style="max-width: 100%; margin: 15px 0; border-radius: 8px"
+              />
+
+              <h4>Ejemplo SQL:</h4>
+              <pre
+                style="
+                  background: #000;
+                  color: #0f0;
+                  padding: 10px;
+                  border-radius: 5px;
+                  overflow-x: auto;
+                "
+              >
+CREATE TABLE Cliente (
+    id_cliente INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    fecha_registro DATE DEFAULT CURRENT_DATE
+);
+
+CREATE TABLE Pedido (
+    id_pedido INT PRIMARY KEY AUTO_INCREMENT,
+    id_cliente INT,
+    fecha_pedido DATETIME DEFAULT CURRENT_TIMESTAMP,
+    total DECIMAL(10,2),
+    FOREIGN KEY (id_cliente) REFERENCES Cliente(id_cliente)
+);
+              </pre>
+            </div>
+          </div>
+
+          <h3>🎯 Actividad Práctica Guiada</h3>
+          <div
+            style="
+              background: rgba(0, 102, 87, 0.2);
+              padding: 20px;
+              border-radius: 10px;
+              margin: 20px 0;
+            "
+          >
+            <p>
+              <strong>Escenario:</strong> Diseña una base de datos para un
+              sistema de gestión escolar
+            </p>
+
+            <div class="input-group">
+              <label>Identifica al menos 3 entidades principales:</label>
+              <textarea
+                id="practica-entidades"
+                rows="3"
+                placeholder="Ej: Estudiante, Profesor, Curso..."
+              ></textarea>
+            </div>
+
+            <div class="input-group">
+              <label>Define 2 relaciones entre las entidades:</label>
+              <textarea
+                id="practica-relaciones"
+                rows="3"
+                placeholder="Ej: Estudiante se inscribe en Curso..."
+              ></textarea>
+            </div>
+
+            <div class="input-group">
+              <label>Lista atributos para una de las entidades:</label>
+              <textarea
+                id="practica-atributos"
+                rows="3"
+                placeholder="Ej: Estudiante: id, nombre, fecha_nacimiento..."
+              ></textarea>
+            </div>
+
+            <button class="btn" onclick="guardarPractica()">
+              Guardar Ejercicio
+            </button>
+            <div id="practica-mensaje" class="message"></div>
+          </div>
+
+          <div class="navigation-buttons">
+            <button class="btn secondary" onclick="showSection('activacion')">
+              ← Atrás
+            </button>
+            <button class="btn" onclick="showSection('caso-practico')">
+              Continuar →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Caso Práctico -->
+    <section id="caso-practico" class="section">
+      <div class="container">
+        <div class="card">
+          <h2>🎯 Caso Práctico: Sistema de Ventas en Línea</h2>
+
+          <div
+            style="
+              background: rgba(105, 28, 50, 0.2);
+              padding: 20px;
+              border-radius: 10px;
+              margin: 20px 0;
+            "
+          >
+            <h3 style="margin-top: 0">📋 Descripción del Caso</h3>
+            <p>
+              Una empresa de comercio electrónico necesita diseñar una base de
+              datos para su plataforma de ventas en línea. El sistema debe
+              manejar clientes, productos, pedidos, pagos y envíos.
+            </p>
+
+            <h4>Requisitos del Sistema:</h4>
+            <ul style="text-align: left">
+              <li>
+                Registrar información de clientes (nombre, dirección, email,
+                teléfono)
+              </li>
+              <li>
+                Mantener catálogo de productos (nombre, descripción, precio,
+                stock)
+              </li>
+              <li>Procesar pedidos que pueden incluir múltiples productos</li>
+              <li>
+                Registrar métodos de pago (tarjeta, PayPal, transferencia)
+              </li>
+              <li>Rastrear estado de envíos (pendiente, enviado, entregado)</li>
+            </ul>
+          </div>
+
+          <h3>🔍 Análisis del Caso</h3>
+
+          <div
+            class="caso-step"
+            style="
+              margin: 20px 0;
+              padding: 15px;
+              background: rgba(0, 102, 87, 0.15);
+              border-radius: 8px;
+            "
+          >
+            <h4 style="color: #ffd700">Paso 1: Identificar Entidades</h4>
+            <p>
+              Basándote en los requisitos, ¿cuáles serían las entidades
+              principales?
+            </p>
+            <div class="input-group">
+              <textarea
+                id="caso-entidades"
+                rows="4"
+                placeholder="Lista las entidades que identificas..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div
+            class="caso-step"
+            style="
+              margin: 20px 0;
+              padding: 15px;
+              background: rgba(188, 149, 92, 0.15);
+              border-radius: 8px;
+            "
+          >
+            <h4 style="color: #ffd700">Paso 2: Definir Atributos</h4>
+            <p>Para la entidad PRODUCTO, lista los atributos necesarios:</p>
+            <div class="input-group">
+              <textarea
+                id="caso-atributos"
+                rows="4"
+                placeholder="Ej: id_producto, nombre, precio..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div
+            class="caso-step"
+            style="
+              margin: 20px 0;
+              padding: 15px;
+              background: rgba(105, 28, 50, 0.15);
+              border-radius: 8px;
+            "
+          >
+            <h4 style="color: #ffd700">Paso 3: Establecer Relaciones</h4>
+            <p>¿Qué relaciones existen entre CLIENTE, PEDIDO y PRODUCTO?</p>
+            <div class="input-group">
+              <textarea
+                id="caso-relaciones"
+                rows="4"
+                placeholder="Describe las relaciones y su cardinalidad..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div
+            class="caso-step"
+            style="
+              margin: 20px 0;
+              padding: 15px;
+              background: rgba(0, 102, 87, 0.15);
+              border-radius: 8px;
+            "
+          >
+            <h4 style="color: #ffd700">Paso 4: Normalización</h4>
+            <p>¿Cómo aplicarías normalización para evitar redundancia?</p>
+            <div class="input-group">
+              <textarea
+                id="caso-normalizacion"
+                rows="4"
+                placeholder="Explica qué tablas crearías y por qué..."
+              ></textarea>
+            </div>
+          </div>
+
+          <button class="btn" onclick="guardarCasoPractico()">
+            Guardar Análisis
+          </button>
+          <div id="caso-mensaje" class="message"></div>
+
+          <div
+            id="caso-solucion"
+            style="
+              display: none;
+              margin-top: 30px;
+              padding: 20px;
+              background: rgba(188, 149, 92, 0.2);
+              border-radius: 10px;
+            "
+          >
+            <h3 style="color: #ffd700">✅ Solución Propuesta</h3>
+
+            <h4>Entidades:</h4>
+            <ul style="text-align: left">
+              <li>CLIENTE</li>
+              <li>PRODUCTO</li>
+              <li>PEDIDO</li>
+              <li>DETALLE_PEDIDO (tabla intermedia)</li>
+              <li>PAGO</li>
+              <li>ENVIO</li>
+            </ul>
+
+            <h4>Diagrama ER Simplificado:</h4>
+            <pre
+              style="
+                background: #fff;
+                color: #333;
+                padding: 15px;
+                border-radius: 5px;
+                overflow-x: auto;
+              "
+            >
+CLIENTE (1) ----realiza----> (N) PEDIDO
+PEDIDO (1) ----tiene----> (1) PAGO
+PEDIDO (1) ----genera----> (1) ENVIO
+PEDIDO (N) <----contiene----> (M) PRODUCTO
+   (a través de DETALLE_PEDIDO)
+            </pre>
+
+            <h4>Tabla DETALLE_PEDIDO (resolución relación N:M):</h4>
+            <pre
+              style="
+                background: #000;
+                color: #0f0;
+                padding: 10px;
+                border-radius: 5px;
+              "
+            >
+CREATE TABLE Detalle_Pedido (
+    id_detalle INT PRIMARY KEY,
+    id_pedido INT,
+    id_producto INT,
+    cantidad INT,
+    precio_unitario DECIMAL(10,2),
+    FOREIGN KEY (id_pedido) REFERENCES Pedido(id_pedido),
+    FOREIGN KEY (id_producto) REFERENCES Producto(id_producto)
+);
+            </pre>
+          </div>
+
+          <button
+            class="btn secondary"
+            onclick="toggleElement('caso-solucion')"
+          >
+            Ver Solución Propuesta
+          </button>
+
+          <div class="navigation-buttons" style="margin-top: 20px">
+            <button class="btn secondary" onclick="showSection('desarrollo')">
+              ← Atrás
+            </button>
+            <button class="btn" onclick="showSection('autoevaluacion')">
+              Continuar →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Autoevaluación -->
+    <section id="autoevaluacion" class="section">
+      <div class="container">
+        <div class="card">
+          <h2>🎓 Autoevaluación de Aprendizaje</h2>
+
+          <p>
+            Evalúa tu comprensión de los conceptos aprendidos. Esta
+            autoevaluación te ayudará a identificar áreas que necesitas
+            reforzar.
+          </p>
+
+          <div
+            class="autoevaluacion-rubrica"
+            style="
+              margin: 20px 0;
+              padding: 20px;
+              background: rgba(0, 102, 87, 0.1);
+              border-radius: 10px;
+            "
+          >
+            <h3 style="color: #ffd700; margin-top: 0">
+              📊 Rúbrica de Autoevaluación
+            </h3>
+
+            <div
+              class="rubrica-item"
+              style="
+                margin: 15px 0;
+                padding: 15px;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 5px;
+              "
+            >
+              <h4>1. Comprensión del Modelo Entidad-Relación</h4>
+              <p style="font-size: 0.9em; margin: 5px 0">
+                ¿Puedes identificar entidades, atributos y relaciones en un
+                escenario real?
+              </p>
+              <div style="margin: 10px 0">
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q1" value="4" /> Excelente (4)
+                  - Identifico fácilmente y con precisión
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q1" value="3" /> Bueno (3) -
+                  Identifico la mayoría con seguridad
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q1" value="2" /> Regular (2) -
+                  Tengo algunas dificultades
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q1" value="1" /> Insuficiente
+                  (1) - Necesito más práctica
+                </label>
+              </div>
+            </div>
+
+            <div
+              class="rubrica-item"
+              style="
+                margin: 15px 0;
+                padding: 15px;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 5px;
+              "
+            >
+              <h4>2. Aplicación de Normalización</h4>
+              <p style="font-size: 0.9em; margin: 5px 0">
+                ¿Entiendes y puedes aplicar las formas normales?
+              </p>
+              <div style="margin: 10px 0">
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q2" value="4" /> Excelente (4)
+                  - Puedo normalizar hasta 3FN sin ayuda
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q2" value="3" /> Bueno (3) -
+                  Aplico 1FN y 2FN correctamente
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q2" value="2" /> Regular (2) -
+                  Entiendo el concepto pero me cuesta aplicarlo
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q2" value="1" /> Insuficiente
+                  (1) - No comprendo bien la normalización
+                </label>
+              </div>
+            </div>
+
+            <div
+              class="rubrica-item"
+              style="
+                margin: 15px 0;
+                padding: 15px;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 5px;
+              "
+            >
+              <h4>3. Diseño de Diagramas ER</h4>
+              <p style="font-size: 0.9em; margin: 5px 0">
+                ¿Puedes crear diagramas ER completos y correctos?
+              </p>
+              <div style="margin: 10px 0">
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q3" value="4" /> Excelente (4)
+                  - Creo diagramas complejos con confianza
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q3" value="3" /> Bueno (3) -
+                  Creo diagramas básicos correctamente
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q3" value="2" /> Regular (2) -
+                  Necesito ejemplos para guiarme
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q3" value="1" /> Insuficiente
+                  (1) - Me resulta muy difícil
+                </label>
+              </div>
+            </div>
+
+            <div
+              class="rubrica-item"
+              style="
+                margin: 15px 0;
+                padding: 15px;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 5px;
+              "
+            >
+              <h4>4. Implementación en SQL</h4>
+              <p style="font-size: 0.9em; margin: 5px 0">
+                ¿Puedes traducir un diseño lógico a código SQL?
+              </p>
+              <div style="margin: 10px 0">
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q4" value="4" /> Excelente (4)
+                  - Escribo código SQL completo y optimizado
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q4" value="3" /> Bueno (3) -
+                  Creo tablas con claves correctamente
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q4" value="2" /> Regular (2) -
+                  Necesito consultar sintaxis frecuentemente
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q4" value="1" /> Insuficiente
+                  (1) - No me siento cómodo con SQL
+                </label>
+              </div>
+            </div>
+
+            <div
+              class="rubrica-item"
+              style="
+                margin: 15px 0;
+                padding: 15px;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 5px;
+              "
+            >
+              <h4>5. Resolución de Problemas</h4>
+              <p style="font-size: 0.9em; margin: 5px 0">
+                ¿Puedes analizar problemas reales y proponer soluciones de BD?
+              </p>
+              <div style="margin: 10px 0">
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q5" value="4" /> Excelente (4)
+                  - Analizo y propongo soluciones completas
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q5" value="3" /> Bueno (3) -
+                  Identifico problemas y soluciones básicas
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q5" value="2" /> Regular (2) -
+                  Necesito orientación en análisis
+                </label>
+                <label style="display: block; margin: 5px 0">
+                  <input type="radio" name="auto-q5" value="1" /> Insuficiente
+                  (1) - Me resulta difícil el análisis
+                </label>
+              </div>
+            </div>
+
+            <button class="btn" onclick="calcularAutoevaluacion()">
+              Calcular Mi Nivel
+            </button>
+
+            <div
+              id="autoevaluacion-resultado"
+              style="
+                display: none;
+                margin-top: 20px;
+                padding: 15px;
+                background: rgba(188, 149, 92, 0.3);
+                border-radius: 8px;
+              "
+            >
+              <h4 style="color: #ffd700">Tu Resultado:</h4>
+              <p
+                id="autoevaluacion-puntaje"
+                style="font-size: 1.3em; font-weight: bold"
+              ></p>
+              <p id="autoevaluacion-nivel"></p>
+              <div id="autoevaluacion-recomendaciones"></div>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 30px">📝 Reflexión Personal</h3>
+          <div class="input-group">
+            <label
+              >¿Qué aspectos te resultaron más desafiantes y por qué?</label
+            >
+            <textarea id="auto-reflexion" rows="4"></textarea>
+          </div>
+
+          <button class="btn" onclick="guardarAutoevaluacion()">
+            Guardar Autoevaluación
+          </button>
+          <div id="auto-mensaje" class="message"></div>
+
+          <div class="navigation-buttons" style="margin-top: 20px">
+            <button
+              class="btn secondary"
+              onclick="showSection('caso-practico')"
+            >
+              ← Atrás
+            </button>
+            <button class="btn" onclick="showSection('sintesis')">
+              Continuar →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Síntesis -->
+    <section id="sintesis" class="section">
+      <div class="container">
+        <div class="card">
+          <h2>Síntesis del Aprendizaje</h2>
+
+          <h3>🎯 Conceptos Clave Aprendidos</h3>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+              gap: 15px;
+              margin: 20px 0;
+            "
+          >
+            <div
+              style="
+                background: rgba(0, 102, 87, 0.2);
+                padding: 20px;
+                border-radius: 10px;
+              "
+            >
+              <h4 style="color: #ffd700; margin-top: 0">
+                Modelamiento Conceptual
+              </h4>
+              <ul style="text-align: left; font-size: 0.9em">
+                <li>Diagramas Entidad-Relación</li>
+                <li>Identificación de entidades</li>
+                <li>Definición de relaciones</li>
+                <li>Cardinalidad</li>
+              </ul>
+            </div>
+
+            <div
+              style="
+                background: rgba(188, 149, 92, 0.2);
+                padding: 20px;
+                border-radius: 10px;
+              "
+            >
+              <h4 style="color: #ffd700; margin-top: 0">Diseño Lógico</h4>
+              <ul style="text-align: left; font-size: 0.9em">
+                <li>Transformación a tablas</li>
+                <li>Claves primarias y foráneas</li>
+                <li>Normalización (1FN, 2FN, 3FN)</li>
+                <li>Integridad referencial</li>
+              </ul>
+            </div>
+
+            <div
+              style="
+                background: rgba(105, 28, 50, 0.2);
+                padding: 20px;
+                border-radius: 10px;
+              "
+            >
+              <h4 style="color: #ffd700; margin-top: 0">
+                Implementación Física
+              </h4>
+              <ul style="text-align: left; font-size: 0.9em">
+                <li>Código SQL</li>
+                <li>Tipos de datos</li>
+                <li>Índices y optimización</li>
+                <li>Constraints</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>📊 Mapa Conceptual</h3>
+          <img
+            src="imagenes/ciclo-1.png"
+            alt="Ciclo del Modelamiento de Datos"
+            style="max-width: 100%; border-radius: 10px; margin: 20px 0"
+          />
+
+          <h3>💼 Aplicaciones Prácticas</h3>
+          <div
+            style="
+              background: rgba(0, 102, 87, 0.15);
+              padding: 20px;
+              border-radius: 10px;
+              margin: 20px 0;
+            "
+          >
+            <h4 style="color: #ffd700; margin-top: 0">
+              ¿Dónde aplicar estos conocimientos?
+            </h4>
+            <ul style="text-align: left">
+              <li>
+                <strong>Desarrollo de Software:</strong> Aplicaciones web y
+                móviles
+              </li>
+              <li>
+                <strong>Business Intelligence:</strong> Datawarehouses y
+                análisis de datos
+              </li>
+              <li><strong>E-commerce:</strong> Sistemas de ventas en línea</li>
+              <li>
+                <strong>Sistemas Empresariales:</strong> ERP, CRM, sistemas de
+                gestión
+              </li>
+              <li>
+                <strong>Aplicaciones IoT:</strong> Almacenamiento de datos de
+                sensores
+              </li>
+              <li>
+                <strong>Redes Sociales:</strong> Gestión de usuarios y contenido
+              </li>
+            </ul>
+          </div>
+
+          <h3>🔗 Recursos Adicionales</h3>
+          <div style="text-align: left; margin: 20px 0">
+            <p><strong>Lecturas recomendadas:</strong></p>
+            <ul>
+              <li>
+                Fundamentos de Diseño de Bases de Datos - Elmasri & Navathe
+              </li>
+              <li>Database Design for Mere Mortals - Michael J. Hernandez</li>
+              <li>SQL and Relational Theory - C.J. Date</li>
+            </ul>
+
+            <p><strong>Herramientas útiles:</strong></p>
+            <ul>
+              <li>MySQL Workbench - Diseño y modelado</li>
+              <li>Draw.io / Lucidchart - Diagramas ER</li>
+              <li>DbDesigner - Modelado visual</li>
+              <li>PostgreSQL / MySQL - Práctica SQL</li>
+            </ul>
+
+            <p><strong>Cursos complementarios:</strong></p>
+            <ul>
+              <li>Administración de Bases de Datos</li>
+              <li>Optimización de Consultas SQL</li>
+              <li>Big Data y Bases de Datos NoSQL</li>
+            </ul>
+          </div>
+
+          <div class="navigation-buttons">
+            <button
+              class="btn secondary"
+              onclick="showSection('autoevaluacion')"
+            >
+              ← Atrás
+            </button>
+            <button class="btn" onclick="showSection('evaluacion-formativa')">
+              Continuar →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Evaluación Formativa -->
+    <section id="evaluacion-formativa" class="section">
+      <div class="container">
+        <div class="card">
+          <h2>📋 Evaluación Formativa</h2>
+
+          <p>
+            Esta evaluación te ayudará a consolidar tu aprendizaje antes de la
+            evaluación final. Recibirás retroalimentación inmediata.
+          </p>
+
+          <div id="eval-formativa-container" style="margin: 20px 0">
+            <!-- Pregunta 1 -->
+            <div
+              class="formativa-pregunta"
+              style="
+                margin: 20px 0;
+                padding: 20px;
+                background: rgba(0, 102, 87, 0.1);
+                border-radius: 10px;
+              "
+            >
+              <h4 style="color: #ffd700">
+                Pregunta 1: Identificación de Entidades
+              </h4>
+              <p>
+                Un hospital necesita registrar: doctores, pacientes, citas
+                médicas, diagnósticos y medicamentos recetados. ¿Cuáles de estos
+                son entidades principales?
+              </p>
+              <div style="margin: 10px 0">
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="checkbox" name="ef-q1" value="doctores" />
+                  Doctores
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="checkbox" name="ef-q1" value="pacientes" />
+                  Pacientes
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="checkbox" name="ef-q1" value="pacientes" />
+                  Diagnosticos
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="checkbox" name="ef-q1" value="citas" /> Citas
+                  Médicas
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="checkbox" name="ef-q1" value="medicamentos" />
+                  Medicamentos
+                </label>
+              </div>
+              <button class="btn secondary" onclick="verificarFormativa(1)">
+                Verificar Respuesta
+              </button>
+              <div
+                id="ef-feedback-1"
+                class="feedback-formativa"
+                style="
+                  display: none;
+                  margin-top: 10px;
+                  padding: 10px;
+                  border-radius: 5px;
+                "
+              ></div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div
+              class="formativa-pregunta"
+              style="
+                margin: 20px 0;
+                padding: 20px;
+                background: rgba(188, 149, 92, 0.1);
+                border-radius: 10px;
+              "
+            >
+              <h4 style="color: #ffd700">Pregunta 2: Normalización</h4>
+              <p>
+                Una tabla tiene: (id_alumno, nombre_alumno, id_curso,
+                nombre_curso, profesor_curso). ¿Qué problema de normalización
+                presenta?
+              </p>
+              <div style="margin: 10px 0">
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q2" value="a" /> No cumple 1FN
+                  (valores no atómicos)
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q2" value="b" /> No cumple 2FN
+                  (dependencias parciales)
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q2" value="c" /> No cumple 3FN
+                  (dependencias transitivas)
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q2" value="d" /> No tiene
+                  problemas de normalización
+                </label>
+              </div>
+              <button class="btn secondary" onclick="verificarFormativa(2)">
+                Verificar Respuesta
+              </button>
+              <div
+                id="ef-feedback-2"
+                class="feedback-formativa"
+                style="
+                  display: none;
+                  margin-top: 10px;
+                  padding: 10px;
+                  border-radius: 5px;
+                "
+              ></div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div
+              class="formativa-pregunta"
+              style="
+                margin: 20px 0;
+                padding: 20px;
+                background: rgba(105, 28, 50, 0.1);
+                border-radius: 10px;
+              "
+            >
+              <h4 style="color: #ffd700">Pregunta 3: Cardinalidad</h4>
+              <p>
+                En un sistema universitario: Un estudiante puede inscribirse en
+                múltiples cursos, y un curso puede tener múltiples estudiantes.
+                ¿Qué tipo de relación es?
+              </p>
+              <div style="margin: 10px 0">
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q3" value="a" /> Uno a Uno (1:1)
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q3" value="b" /> Uno a Muchos
+                  (1:N)
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q3" value="c" /> Muchos a Muchos
+                  (N:M)
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q3" value="d" /> Ninguna de las
+                  anteriores
+                </label>
+              </div>
+              <button class="btn secondary" onclick="verificarFormativa(3)">
+                Verificar Respuesta
+              </button>
+              <div
+                id="ef-feedback-3"
+                class="feedback-formativa"
+                style="
+                  display: none;
+                  margin-top: 10px;
+                  padding: 10px;
+                  border-radius: 5px;
+                "
+              ></div>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div
+              class="formativa-pregunta"
+              style="
+                margin: 20px 0;
+                padding: 20px;
+                background: rgba(0, 102, 87, 0.1);
+                border-radius: 10px;
+              "
+            >
+              <h4 style="color: #ffd700">Pregunta 4: Claves Foráneas</h4>
+              <p>¿Cuál es el propósito principal de una clave foránea?</p>
+              <div style="margin: 10px 0">
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q4" value="a" /> Identificar
+                  únicamente cada registro
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q4" value="b" /> Mantener la
+                  integridad referencial entre tablas
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q4" value="c" /> Ordenar los
+                  registros alfabéticamente
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q4" value="d" /> Encriptar
+                  información sensible
+                </label>
+              </div>
+              <button class="btn secondary" onclick="verificarFormativa(4)">
+                Verificar Respuesta
+              </button>
+              <div
+                id="ef-feedback-4"
+                class="feedback-formativa"
+                style="
+                  display: none;
+                  margin-top: 10px;
+                  padding: 10px;
+                  border-radius: 5px;
+                "
+              ></div>
+            </div>
+
+            <!-- Pregunta 5 -->
+            <div
+              class="formativa-pregunta"
+              style="
+                margin: 20px 0;
+                padding: 20px;
+                background: rgba(188, 149, 92, 0.1);
+                border-radius: 10px;
+              "
+            >
+              <h4 style="color: #ffd700">
+                Pregunta 5: Diseño Conceptual vs Lógico
+              </h4>
+              <p>
+                ¿Cuál de estos elementos pertenece al diseño lógico y NO al
+                conceptual?
+              </p>
+              <div style="margin: 10px 0">
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q5" value="a" /> Identificación
+                  de entidades
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q5" value="b" /> Definición de
+                  tipos de datos específicos
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q5" value="c" /> Relaciones entre
+                  entidades
+                </label>
+                <label
+                  style="
+                    display: block;
+                    margin: 8px 0;
+                    padding: 10px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-radius: 5px;
+                  "
+                >
+                  <input type="radio" name="ef-q5" value="d" /> Cardinalidad de
+                  las relaciones
+                </label>
+              </div>
+              <button class="btn secondary" onclick="verificarFormativa(5)">
+                Verificar Respuesta
+              </button>
+              <div
+                id="ef-feedback-5"
+                class="feedback-formativa"
+                style="
+                  display: none;
+                  margin-top: 10px;
+                  padding: 10px;
+                  border-radius: 5px;
+                "
+              ></div>
+            </div>
+          </div>
+
+          <div
+            id="eval-formativa-resumen"
+            style="
+              display: none;
+              margin: 30px 0;
+              padding: 20px;
+              background: rgba(188, 149, 92, 0.2);
+              border-radius: 10px;
+            "
+          >
+            <h3 style="color: #ffd700">
+              📊 Resumen de tu Evaluación Formativa
+            </h3>
+            <p id="ef-resumen-texto" style="font-size: 1.1em"></p>
+            <p id="ef-resumen-consejo"></p>
+          </div>
+
+          <button class="btn" onclick="mostrarResumenFormativa()">
+            Ver Resumen de Evaluación
+          </button>
+
+          <div class="navigation-buttons" style="margin-top: 20px">
+            <button class="btn secondary" onclick="showSection('sintesis')">
+              ← Atrás
+            </button>
+            <button class="btn" onclick="showSection('evaluacion')">
+              Continuar →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evaluación Final (contenido original con mejoras) -->
+    <section id="evaluacion" class="section">
+      <div class="container">
+        <div class="card">
+          <h2>🎯 Evaluación Final</h2>
+
+          <button
+            class="btn secondary"
+            onclick="showSection('evaluacion-formativa')"
+            style="margin-bottom: 15px"
+          >
+            ← Volver a Evaluación Formativa
+          </button>
+
+          <div
+            style="
+              background: rgba(105, 28, 50, 0.2);
+              padding: 15px;
+              border-radius: 8px;
+              margin-bottom: 20px;
+            "
+          >
+            <p><strong>Instrucciones:</strong></p>
+            <ul style="text-align: left">
+              <li>Responde las 10 preguntas sobre los conceptos aprendidos</li>
+              <li>
+                Necesitas al menos 70% para aprobar y obtener tu certificado
+              </li>
+              <li>Lee cuidadosamente cada pregunta antes de responder</li>
+              <li>Al finalizar, recibirás retroalimentación detallada</li>
+            </ul>
+          </div>
+
+          <form id="finalQuizForm">
+            <!-- Las 10 preguntas originales aquí -->
+            <div class="question">
+              <p id="q1-label">
+                1. ¿Qué representa una entidad en un modelo ER?
+              </p>
+              <label
+                ><input type="radio" name="q1" value="a" /> a) Una relación
+                entre dos tablas</label
+              >
+              <label
+                ><input type="radio" name="q1" value="b" /> b) Un objeto o
+                concepto del mundo real</label
+              >
+              <label
+                ><input type="radio" name="q1" value="c" /> c) Un atributo de
+                una tabla</label
+              >
+              <label
+                ><input type="radio" name="q1" value="d" /> d) Una consulta
+                SQL</label
+              >
+            </div>
+
+            <div class="question">
+              <p id="q2-label">
+                2. ¿Cuál es el objetivo principal de la normalización?
+              </p>
+              <label
+                ><input type="radio" name="q2" value="a" /> a) Aumentar la
+                velocidad de las consultas</label
+              >
+              <label
+                ><input type="radio" name="q2" value="b" /> b) Eliminar
+                redundancia y dependencias indeseadas</label
+              >
+              <label
+                ><input type="radio" name="q2" value="c" /> c) Crear más tablas
+                en la base de datos</label
+              >
+              <label
+                ><input type="radio" name="q2" value="d" /> d) Encriptar los
+                datos</label
+              >
+            </div>
+
+            <div class="question">
+              <p id="q3-label">3. Una relación 1:N significa:</p>
+              <label
+                ><input type="radio" name="q3" value="a" /> a) Un registro puede
+                relacionarse con uno solo</label
+              >
+              <label
+                ><input type="radio" name="q3" value="b" /> b) Un registro se
+                relaciona con muchos</label
+              >
+              <label
+                ><input type="radio" name="q3" value="c" /> c) Muchos se
+                relacionan con muchos</label
+              >
+              <label
+                ><input type="radio" name="q3" value="d" /> d) No hay
+                relación</label
+              >
+            </div>
+
+            <div class="question">
+              <p id="q4-label">
+                4. ¿Qué fase viene después del diseño conceptual?
+              </p>
+              <label
+                ><input type="radio" name="q4" value="a" /> a) Diseño
+                físico</label
+              >
+              <label
+                ><input type="radio" name="q4" value="b" /> b) Diseño
+                lógico</label
+              >
+              <label
+                ><input type="radio" name="q4" value="c" /> c)
+                Implementación</label
+              >
+              <label
+                ><input type="radio" name="q4" value="d" /> d)
+                Requerimientos</label
+              >
+            </div>
+
+            <div class="question">
+              <p id="q5-label">5. ¿Qué es una clave primaria?</p>
+              <label
+                ><input type="radio" name="q5" value="a" /> a) Un campo que se
+                repite</label
+              >
+              <label
+                ><input type="radio" name="q5" value="b" /> b) Un identificador
+                único de cada registro</label
+              >
+              <label
+                ><input type="radio" name="q5" value="c" /> c) Un campo
+                opcional</label
+              >
+              <label
+                ><input type="radio" name="q5" value="d" /> d) Un índice
+                secundario</label
+              >
+            </div>
+
+            <div class="question">
+              <p id="q6-label">6. La 1FN requiere:</p>
+              <label
+                ><input type="radio" name="q6" value="a" /> a) Valores atómicos,
+                sin grupos repetitivos</label
+              >
+              <label
+                ><input type="radio" name="q6" value="b" /> b) Múltiples valores
+                en un campo</label
+              >
+              <label
+                ><input type="radio" name="q6" value="c" /> c) Dependencias
+                transitivas</label
+              >
+              <label
+                ><input type="radio" name="q6" value="d" /> d) Tablas sin claves
+                primarias</label
+              >
+            </div>
+
+            <div class="question">
+              <p id="q7-label">
+                7. ¿Qué tipo de relación requiere una tabla intermedia?
+              </p>
+              <label><input type="radio" name="q7" value="a" /> a) 1:1</label>
+              <label><input type="radio" name="q7" value="b" /> b) 1:N</label>
+              <label><input type="radio" name="q7" value="c" /> c) N:M</label>
+              <label
+                ><input type="radio" name="q7" value="d" /> d) Ninguna</label
+              >
+            </div>
+
+            <div class="question">
+              <p id="q8-label">8. El diseño físico incluye:</p>
+              <label
+                ><input type="radio" name="q8" value="a" /> a) Solo diagramas
+                ER</label
+              >
+              <label
+                ><input type="radio" name="q8" value="b" /> b) Código SQL y
+                tipos de datos específicos</label
+              >
+              <label
+                ><input type="radio" name="q8" value="c" /> c) Solo requisitos
+                del usuario</label
+              >
+              <label
+                ><input type="radio" name="q8" value="d" /> d) Únicamente claves
+                primarias</label
+              >
+            </div>
+
+            <div class="question">
+              <p id="q9-label">9. Una clave foránea sirve para:</p>
+              <label
+                ><input type="radio" name="q9" value="a" /> a) Identificar
+                registros únicos</label
+              >
+              <label
+                ><input type="radio" name="q9" value="b" /> b) Relacionar tablas
+                y mantener integridad referencial</label
+              >
+              <label
+                ><input type="radio" name="q9" value="c" /> c) Ordenar
+                datos</label
+              >
+              <label
+                ><input type="radio" name="q9" value="d" /> d) Encriptar
+                información</label
+              >
+            </div>
+
+            <div class="question">
+              <p id="q10-label">10. ¿Qué problema soluciona la 3FN?</p>
+              <label
+                ><input type="radio" name="q10" value="a" /> a) Valores no
+                atómicos</label
+              >
+              <label
+                ><input type="radio" name="q10" value="b" /> b) Dependencias
+                parciales</label
+              >
+              <label
+                ><input type="radio" name="q10" value="c" /> c) Dependencias
+                transitivas</label
+              >
+              <label
+                ><input type="radio" name="q10" value="d" /> d) Falta de claves
+                primarias</label
+              >
+            </div>
+
+            <button type="submit" class="btn">Enviar Respuestas</button>
+
+            <button
+              class="btn"
+              onclick="showSection('cierre')"
+              style="margin-top: 20px"
+            >
+              Ir al Cierre de la Capsula
+            </button>
+          </form>
+
+          <div id="quizFeedback" style="display: none"></div>
+
+          <button
+            class="btn"
+            onclick="showSection('cierre')"
+            style="margin-top: 20px; display: none"
+            id="btn-ir-cierre"
+          >
+            Continuar al Cierre →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <section id="cierre" class="section">
+      <div class="container">
+        <div class="card">
+          <h2>🎉 ¡Felicitaciones por Completar la Cápsula!</h2>
+
+          <button
+            class="btn secondary"
+            onclick="showSection('evaluacion')"
+            style="margin-bottom: 15px"
+          >
+            ← Volver a Evaluación Final
+          </button>
+
+          <div
+            style="
+              background: rgba(0, 102, 87, 0.2);
+              padding: 20px;
+              border-radius: 10px;
+              margin: 20px 0;
+            "
+          >
+            <h3 style="color: #ffd700; margin-top: 0">✅ Has Logrado:</h3>
+            <ul style="text-align: left">
+              <li>✓ Comprender las etapas del modelamiento de datos</li>
+              <li>✓ Crear diagramas Entidad-Relación</li>
+              <li>✓ Aplicar técnicas de normalización</li>
+              <li>✓ Implementar diseños en SQL</li>
+              <li>✓ Resolver casos prácticos reales</li>
+            </ul>
+          </div>
+
+          <h3>📝 Reflexión Final</h3>
+          <p>
+            Toma un momento para reflexionar sobre tu experiencia de
+            aprendizaje:
+          </p>
+
+          <form id="reflectionForm">
+            <div class="input-group">
+              <label for="r1">1. ¿Qué aprendiste?</label>
+              <textarea
+                id="r1"
+                required
+                aria-required="true"
+                aria-describedby="r1-error"
+                rows="3"
+              ></textarea>
+              <span id="r1-error" class="error" role="alert"></span>
+            </div>
+            <div class="input-group">
+              <label for="r2"
+                >2. ¿Cómo lo aplicarías en tu contexto profesional o
+                académico?</label
+              >
+              <textarea
+                id="r2"
+                required
+                aria-required="true"
+                aria-describedby="r2-error"
+                rows="3"
+              ></textarea>
+              <span id="r2-error" class="error" role="alert"></span>
+            </div>
+            <div class="input-group">
+              <label for="r3"
+                >3. ¿Qué desafíos tuviste y cómo los superaste?</label
+              >
+              <textarea
+                id="r3"
+                required
+                aria-required="true"
+                aria-describedby="r3-error"
+                rows="3"
+              ></textarea>
+              <span id="r3-error" class="error" role="alert"></span>
+            </div>
+            <div class="input-group">
+              <label for="r4">4. ¿Qué temas te gustaría profundizar?</label>
+              <textarea id="r4" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn">Guardar Reflexiones</button>
+          </form>
+
+          <div
+            id="saveMessage"
+            class="message"
+            role="status"
+            aria-live="polite"
+          ></div>
+          <div
+            id="savedResponses"
+            class="saved-responses"
+            aria-live="polite"
+          ></div>
+
+          <h3 style="margin-top: 30px">📥 Descarga tus Resultados</h3>
+          <div
+            style="display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0"
+          >
+            <button class="btn" onclick="downloadFinalReport()">
+              📄 Descargar Reporte Completo
+            </button>
+            <button class="btn" onclick="showSection('certificado')">
+              🏆 Generar Certificado
+            </button>
+          </div>
+
+          <!-- Botón Descargar JSON flotante -->
+          <div
+            class="descargar-json-button"
+            style="position: fixed; bottom: 20px; right: 20px"
+            onclick="descargarDatosAlumno()"
+            aria-label="Descargar datos del alumno en JSON"
+            role="button"
+            tabindex="0"
+          >
+            <span>JSON</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificado -->
+    <section id="certificado" class="section">
+      <div class="container">
+        <div class="card">
+          <h2>🏆 Certificado de Finalización</h2>
+
+          <button
+            class="btn secondary"
+            onclick="showSection('cierre')"
+            style="margin-bottom: 15px"
+          >
+            ← Volver al Cierre
+          </button>
+
+          <div id="certificate" class="certificate" aria-live="polite">
+            <h3
+              style="
+                text-align: center;
+                color: #691c32;
+                font-size: 1.6em;
+                margin-bottom: 25px;
+                border-bottom: 3px solid #bc955c;
+                padding-bottom: 10px;
+              "
+            >
+              Cápsula Educativa: Diseño de Bases de Datos
+            </h3>
+
+            <div id="cert-text" style="margin-bottom: 20px; text-align: center">
+              <!-- Este contenido se llena con JavaScript -->
+            </div>
+
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: 30px;
+                padding-top: 20px;
+                border-top: 2px dashed #bc955c;
+              "
+            >
+              <div
+                id="qr-code"
+                style="
+                  width: 85px;
+                  height: 85px;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                "
+                aria-label="Código QR de verificación"
+              ></div>
+
+              <svg
+                class="ai-icon"
+                viewBox="0 0 64 64"
+                fill="none"
+                stroke="#BC955C"
+                stroke-width="2"
+                aria-label="Icono de Inteligencia Artificial"
+                style="
+                  width: 45px;
+                  height: 45px;
+                  display: block;
+                  margin: 0 auto;
+                "
+              >
+                <title>Icono de Inteligencia Artificial</title>
+                <path
+                  d="M32 54C44.1503 54 54 44.1503 54 32C54 19.8497 44.1503 10 32 10C19.8497 10 10 19.8497 10 32C10 44.1503 19.8497 54 32 54Z"
+                  stroke-width="3"
+                  stroke-miterlimit="10"
+                />
+                <path
+                  d="M22 25L23.833 22H29.833"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M34.167 22H40.167L42 25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M22 32H23"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M41 32H42"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M22 39L23.833 42H29.833"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M34.167 42H40.167L42 39"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M29 32C29 30.3431 30.3431 29 32 29C33.6569 29 35 30.3431 35 32C35 33.6569 33.6569 35 32 35C30.3431 35 29 33.6569 29 32Z"
+                  stroke-width="1.5"
+                  stroke-miterlimit="10"
+                />
+              </svg>
+
+              <div style="width: 85px; text-align: right"></div>
+            </div>
+          </div>
+
+          <button
+            class="btn"
+            onclick="downloadCertificate()"
+            style="margin-top: 20px"
+          >
+            Descargar Certificado
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botón Chatbot flotante -->
+    <div
+      class="chatbot-button"
+      onclick="openChatbot()"
+      aria-label="Abrir Chatbot de Ayuda"
+      role="button"
+      tabindex="0"
+    >
+      <svg
+        class="chatbot-icon"
+        viewBox="0 0 48 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <title>Icono Chatbot Moderno</title>
+        <circle
+          cx="24"
+          cy="24"
+          r="20"
+          fill="#006657"
+          stroke="#FFD700"
+          stroke-width="3"
+        />
+        <ellipse
+          cx="24"
+          cy="28"
+          rx="12"
+          ry="8"
+          fill="#fff"
+          fill-opacity="0.15"
+        />
+        <rect
+          x="14"
+          y="18"
+          width="20"
+          height="12"
+          rx="6"
+          fill="#fff"
+          fill-opacity="0.2"
+          stroke="#FFD700"
+          stroke-width="2"
+        />
+        <circle cx="19" cy="24" r="2.5" fill="#FFD700" />
+        <circle cx="29" cy="24" r="2.5" fill="#FFD700" />
+        <rect x="21" y="28" width="6" height="2" rx="1" fill="#FFD700" />
+        <rect x="22" y="12" width="4" height="4" rx="2" fill="#FFD700" />
+      </svg>
+      <span>Chatbot de Ayuda</span>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
